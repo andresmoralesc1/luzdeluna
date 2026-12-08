@@ -1,0 +1,53 @@
+name: Sync Brand to El Gato Colectivo
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "components/brand-home.tsx"
+      - "public/media/**"
+  workflow_dispatch:
+
+jobs:
+  sync-to-gato:
+    if: "!contains(github.event.head_commit.message, '[skip-sync]')"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout brand repo
+        uses: actions/checkout@v4
+
+      - name: Checkout gato-colectivo
+        uses: actions/checkout@v4
+        with:
+          repository: andresmoralesc1/gato-colectivo
+          token: ${{ secrets.GATO_SYNC_TOKEN }}
+          path: _gato
+
+      - name: Map brand component and media
+        run: |
+          node -e '
+            const fs = require("fs");
+            const src = fs.readFileSync("components/brand-home.tsx", "utf8")
+              .replace(/from [\x27"]\.\/tenant-layout[\x27"]/g, "from \x27../_layout\x27")
+              .replace(/from [\x27"]\.\/client-interactions[\x27"]/g, "from \x27../client-interactions\x27")
+              .replace(/from [\x27"]\.\/clepsidra-shared[\x27"]/g, "from \x27../clepsidra-shared\x27");
+            fs.writeFileSync("_gato/app/[site]/_templates/brands/luzdeluna.tsx", src);
+          '
+          if [ -d "public/media/vendors/luzdeluna" ]; then
+            mkdir -p "_gato/public/media/vendors/luzdeluna"
+            cp -r public/media/vendors/luzdeluna/. "_gato/public/media/vendors/luzdeluna/"
+          fi
+
+      - name: Commit and push to gato-colectivo
+        working-directory: _gato
+        run: |
+          git config user.name "gato-sync-bot"
+          git config user.email "bot@gatocolectivo.com"
+          if [ -n "$(git status --porcelain)" ]; then
+            git add "app/[site]/_templates/brands/luzdeluna.tsx" "public/media/vendors/luzdeluna"
+            git commit -m "sync(luzdeluna): update from standalone repo [skip-sync]"
+            git pull --rebase origin main
+            git push origin main
+          else
+            echo "No changes to sync."
+          fi

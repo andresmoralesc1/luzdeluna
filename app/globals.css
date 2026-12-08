@@ -1,0 +1,328 @@
+/* Tailwind v4 — CSS-first config. The shadcn-style HSL vars live in :root and
+   are exposed as Tailwind tokens via @theme inline so utilities like
+   `bg-background text-foreground border-border ring-ring` keep working.
+
+   Phase 1 of the soyemprendator.com visual rebuild:
+   - :root is now the deep-brown "dark" look (the brand default).
+   - .dark is the special "amber-on-cream" light variant.
+   - New brand tokens: --pink (rose CTA) and --cream (warm peach). */
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* El Gato Colectivo warm cream & amber light palette (site default) */
+  --background: 36 30% 98%;
+  --foreground: 30 30% 12%;
+  --card: 0 0% 100%;
+  --card-foreground: 30 30% 12%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 30 30% 12%;
+  --primary: 38 92% 50%;
+  --primary-foreground: 30 30% 10%;
+  --secondary: 30 25% 94%;
+  --secondary-foreground: 30 30% 12%;
+  --muted: 30 20% 94%;
+  --muted-foreground: 30 15% 42%;
+  --accent: 38 92% 50%;
+  --accent-foreground: 30 30% 10%;
+  --destructive: 0 80% 50%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 30 20% 88%;
+  --input: 30 20% 88%;
+  --ring: 38 92% 50%;
+  --radius: 0.625rem;
+
+  /* Brand warm tones */
+  --pink: 6 70% 88%;
+  --cream: 38 60% 94%;
+}
+
+.dark {
+  /* Deep brown dark fallback */
+  --background: 22 18% 9%;
+  --foreground: 38 30% 88%;
+  --card: 22 18% 12%;
+  --card-foreground: 38 30% 88%;
+  --popover: 22 18% 12%;
+  --popover-foreground: 38 30% 88%;
+  --primary: 38 92% 55%;
+  --primary-foreground: 22 18% 9%;
+  --secondary: 22 18% 15%;
+  --secondary-foreground: 38 30% 88%;
+  --muted: 22 18% 15%;
+  --muted-foreground: 38 15% 65%;
+  --accent: 38 92% 55%;
+  --accent-foreground: 22 18% 9%;
+  --destructive: 0 70% 50%;
+  --destructive-foreground: 38 30% 88%;
+  --border: 22 15% 20%;
+  --input: 22 15% 20%;
+  --ring: 38 92% 55%;
+}
+
+/* Tailwind v4 tokens. The CSS variables from :root are wrapped in hsl() here
+   so utilities like bg-background resolve to hsl(22 18% 9%) at runtime. */
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+
+  /* Brand warm tones — pink (sticky note) + cream (warm cards). */
+  --color-pink: hsl(var(--pink));
+  --color-cream: hsl(var(--cream));
+
+  /* El Gato Colectivo brand palette — amber is built into Tailwind v4.
+     `text-amber-500`/`bg-amber-500` are used directly in components.
+     ink-50 darkened so it doesn't read as white when used as a card-on-card
+     tint over the dark page. */
+  --color-ink-50: #fbfaf8;
+  --color-ink-100: #f5f2ed;
+  --color-ink-200: #e6e2db;
+  --color-ink-300: #cfcdc9;
+  --color-ink-400: #aea9a2;
+  --color-ink-500: #6b6760;
+  --color-ink-600: #56524c;
+  --color-ink-700: #47433e;
+  --color-ink-800: #3b3834;
+  --color-ink-900: #1f1d1b;
+
+  /* Fonts — declared in app/layout.tsx as CSS variables on <html>. */
+  --font-sans: var(--font-sans), system-ui, sans-serif;
+  --font-display: var(--font-display), Georgia, serif;
+  --font-brush: var(--font-brush), cursive;
+}
+
+@layer base {
+  * { border-color: hsl(var(--border)); }
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  /*
+   * Tailwind v4 dropped auto-centering and default padding on the `container` utility.
+   * Restore standard responsive container behavior so layout blocks have proper
+   * margins/padding on mobile, tablet, and desktop without touching screen edges.
+   */
+  .container {
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 640px) {
+    .container {
+      padding-inline: 1.5rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .container {
+      padding-inline: 2rem;
+    }
+  }
+}
+
+/* Subtle scroll polish */
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+::selection { background: hsl(38 92% 50% / 0.25); }
+
+/* Header elevation once user scrolls past the top. */
+[data-scrolled="true"] {
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.06);
+  border-bottom-color: hsl(var(--border));
+}
+body[data-menu-open="true"] { overflow: hidden; }
+/* Prevent decorative SVGs (cat-outline, watercolor washes) from causing
+   horizontal overflow on mobile. clip is safer than hidden (preserves
+   sticky-position descendants if any). */
+html { overflow-x: clip; }
+body { overflow-x: clip; }
+
+/* Tenant-site resets (used by the [site] routes) */
+.tenant-body {
+  font-family: var(--font-sans, system-ui, sans-serif);
+}
+.tenant-display {
+  font-family: var(--font-display, Georgia, serif);
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.animate-float {
+  animation: float 5s ease-in-out infinite;
+}
+
+/* Shimmer animation for Skeleton loaders.
+   Horizontal sweep from -100% → 100% creates the gradient shine effect. */
+@keyframes shimmer {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+.animate-\[shimmer_1\.6s_infinite\] {
+  animation: shimmer 1.6s infinite linear;
+}
+
+/* Hide scrollbar for mobile carousels and swipeable pills */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Editorial micro-interactions inspired by portfolio craft */
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0% 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1.5px;
+  transition: background-size 220ms cubic-bezier(0.16, 1, 0.3, 1), color 180ms ease;
+}
+.link-underline:hover,
+.link-underline:focus-visible,
+.link-underline[data-active="true"] {
+  background-size: 100% 1.5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link-underline {
+    transition: none;
+  }
+}
+
+.eyebrow-editorial {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* Floo / AfroBella Modern Hero Section Animations */
+@keyframes floo-orb-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes floo-underline-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes floo-button-sweep {
+  0%, 60% {
+    left: -60%;
+  }
+  100% {
+    left: 130%;
+  }
+}
+
+@keyframes floo-caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes floo-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes floo-border-rotate {
+  to {
+    --a: 360deg;
+  }
+}
+
+.animate-orb-spin {
+  animation: floo-orb-spin 22s linear infinite;
+}
+
+.animate-underline-draw {
+  animation: floo-underline-draw 1.3s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+.animate-button-sweep {
+  animation: floo-button-sweep 3.2s ease-in-out infinite;
+}
+
+.animate-caret-blink {
+  animation: floo-caret-blink 0.9s infinite;
+}
+
+.animate-rise {
+  animation: floo-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Tactile micro-interactions for AfroBella cards and buttons */
+.afro-card-hover {
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease;
+}
+
+.afro-card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 36px -14px rgba(163, 50, 78, 0.16);
+  border-color: #d4bdb5;
+}
+
+.afro-press {
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.afro-press:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .afro-card-hover,
+  .afro-press {
+    transition: none;
+  }
+  .afro-card-hover:hover,
+  .afro-press:active {
+    transform: none;
+  }
+}

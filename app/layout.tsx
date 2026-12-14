@@ -1,23 +1,36 @@
 import type { Metadata } from "next";
-import { Inter, Playfair_Display, Caveat_Brush, Geist, Instrument_Serif } from "next/font/google";
+import { Playfair_Display, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
-const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-display", display: "swap" });
-const caveatBrush = Caveat_Brush({ subsets: ["latin"], weight: "400", variable: "--font-brush", display: "swap" });
-const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
-const instrumentSerif = Instrument_Serif({
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: "400",
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const playfair = Playfair_Display({
+  subsets: ["latin"],
   style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
+  variable: "--font-display",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Luz de Luna Accesorios",
-  description: "Brazaletes acero quirúrgico 316L, relojes cristal mineral y aretes checos",
+  title: "Luz de Luna Accesorios · Joyería Lunar Minimalista",
+  description:
+    "Brazaletes en acero quirúrgico 316L, relojería con cristal mineral y joyería ultraligera tejida en mostacilla checa. Santiago de Cali.",
+  openGraph: {
+    title: "Luz de Luna Accesorios · Joyería Lunar Minimalista",
+    description:
+      "Brazaletes en acero quirúrgico 316L, relojería con cristal mineral y joyería ultraligera tejida en mostacilla checa.",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -25,14 +38,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="es"
       className={cn(
-        inter.variable,
+        plusJakarta.variable,
         playfair.variable,
-        caveatBrush.variable,
-        geist.variable,
-        instrumentSerif.variable
+        jetbrainsMono.variable,
+        "dark"
       )}
     >
-      <body className="min-h-screen bg-background font-sans text-foreground antialiased">
+      <body className="min-h-screen bg-[#07080B] font-sans text-[#F3F1EC] antialiased selection:bg-[#C8A464]/30 selection:text-[#F3F1EC]">
         {children}
       </body>
     </html>

@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/catalogo",
+      "destination": "https://gatocolectivo.com/luzdeluna/catalogo"
+    },
+    {
+      "source": "/historia",
+      "destination": "https://gatocolectivo.com/luzdeluna/historia"
+    },
+    {
+      "source": "/contacto",
+      "destination": "https://gatocolectivo.com/luzdeluna/contacto"
+    }
+  ]
+}
